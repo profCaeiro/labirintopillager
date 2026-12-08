@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scary Maze - Mina Abandonada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section id="telaInicial" class="tela">
+        <div class="painel">
+            <p class="tag">LABIRINTO DO PILLAGER</p>
+
+            <h1>⛏ Mina Abandonada</h1>
+
+            <p>
+                Atravesse os três níveis sem encostar nas paredes.
+            </p>
+
+            <div class="instrucoes">
+                <p>🖱️ Mova o cursor pelo caminho.</p>
+                <p>🟥 Não encoste nas paredes.</p>
+                <p>🟨 Alcance a área amarela. </p>
+            </div>
+
+            <button id="btnIniciar">
+                ENTRAR NA MINA
+            </button>
+        </div>
+    </section>
+
+
+
+    <main id="telaJogo" class="tela escondido">
+
+        <div class="game-wrapper">
+
+            <div class="topo">
+                <div>
+                    <span class="label">LABIRINTO DO PILLAGER</span>
+                    <h2 id="tituloNivel">Nível 1</h2>
+                </div>
+
+                <div id="contadorNivel">
+                    NÍVEL 1 / 3
+                </div>
+            </div>
+
+
+            <div id="mensagem">
+                Clique no bloco verde para começar.
+            </div>
+
+
+            <div id="maze">
+            </div>
+
+
+            <p class="dica">
+                Não deixe o cursor tocar nas paredes da mina.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <section id="telaFinal" class="tela escondido">
+
+        <div class="painel final">
+
+            <p class="tag">MISSÃO CONCLUÍDA</p>
+
+            <h1>Você escapou...</h1>
+
+            <div class="imagem-final">
+
+                <img
+                    src="Pillager.png"
+                    alt="Paisagem de blocos"
+                >
+            </div>
+
+            <h2>Mas fora do computador continua preso...</h2>
+
+            <!-- <p>
+                Você atravessou todos os níveis da
+                <strong>Mina Abandonada</strong>.
+            </p>
+
+            <p class="mensagemFinal">
+                Nem mesmo o labirinto mais profundo conseguiu deter você.
+            </p> -->
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

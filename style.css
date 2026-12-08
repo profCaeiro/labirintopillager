@@ -1,0 +1,978 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    color: white;
+
+    background-color: #111;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            #171717,
+            #080808
+        );
+
+    background-size:
+        48px 48px,
+        48px 48px,
+        100% 100%;
+
+    image-rendering: pixelated;
+}
+
+
+/* ========================================
+   TELAS
+======================================== */
+
+.tela {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+
+.escondido {
+    display: none;
+}
+
+
+/* ========================================
+   PAINEL PRINCIPAL
+======================================== */
+
+.painel {
+    width: min(680px, 95%);
+
+    padding: 40px;
+
+    text-align: center;
+
+    /*
+      Aparência de pedra
+    */
+
+    background-color: #606060;
+
+    background-image:
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.06) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            rgba(0,0,0,.15) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            135deg,
+            #626262,
+            #3c3c3c
+        );
+
+    background-size:
+        32px 32px,
+        32px 32px,
+        100% 100%;
+
+    border-top: 6px solid #929292;
+    border-left: 6px solid #929292;
+
+    border-right: 6px solid #242424;
+    border-bottom: 6px solid #242424;
+
+    box-shadow:
+
+        0 0 0 5px #111,
+
+        12px 12px 0 rgba(0,0,0,.45);
+}
+
+
+/* ========================================
+   TAG SUPERIOR
+======================================== */
+
+.tag {
+    display: inline-block;
+
+    background: #377c25;
+
+    color: white;
+
+    padding: 9px 16px;
+
+    margin-bottom: 20px;
+
+    border-top: 3px solid #6bc64d;
+    border-left: 3px solid #6bc64d;
+
+    border-right: 3px solid #173810;
+    border-bottom: 3px solid #173810;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        2px 2px #16330f;
+}
+
+
+/* ========================================
+   TÍTULOS
+======================================== */
+
+h1 {
+    font-size: clamp(30px, 5vw, 52px);
+
+    margin-bottom: 20px;
+
+    color: #eeeeee;
+
+    text-shadow:
+
+        3px 3px 0 #333,
+
+        5px 5px 0 #111;
+}
+
+
+h2 {
+    text-shadow:
+        2px 2px #111;
+}
+
+
+/* ========================================
+   TEXTO
+======================================== */
+
+.painel > p {
+    line-height: 1.6;
+
+    font-weight: bold;
+
+    text-shadow:
+        2px 2px #222;
+}
+
+
+/* ========================================
+   INSTRUÇÕES
+======================================== */
+
+.instrucoes {
+    max-width: 480px;
+
+    margin: 30px auto;
+
+    padding: 20px;
+
+    text-align: left;
+
+    /*
+       aparência de madeira
+    */
+
+    background-color: #765128;
+
+    background-image:
+
+        linear-gradient(
+            90deg,
+            transparent 48%,
+            rgba(0,0,0,.15) 50%,
+            transparent 52%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            #765128 0px,
+            #765128 15px,
+            #69451f 16px,
+            #69451f 18px
+        );
+
+    border-top: 4px solid #a67940;
+    border-left: 4px solid #a67940;
+
+    border-bottom: 4px solid #40290f;
+    border-right: 4px solid #40290f;
+
+    box-shadow:
+        6px 6px 0 rgba(0,0,0,.4);
+}
+
+
+.instrucoes p {
+    margin: 12px 0;
+
+    color: #fff;
+
+    text-shadow:
+        2px 2px #2a1708;
+}
+
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+button {
+
+    background: #686868;
+
+    color: white;
+
+    padding: 15px 28px;
+
+    font-family: inherit;
+
+    font-weight: bold;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    border: none;
+
+    border-top: 4px solid #a4a4a4;
+    border-left: 4px solid #a4a4a4;
+
+    border-right: 4px solid #292929;
+    border-bottom: 4px solid #292929;
+
+    text-shadow:
+        2px 2px #222;
+
+    box-shadow:
+        4px 4px 0 #111;
+
+    transition: 0.08s;
+}
+
+
+button:hover {
+
+    background: #78b84f;
+
+    border-top-color: #a6e177;
+    border-left-color: #a6e177;
+
+    border-right-color: #345820;
+    border-bottom-color: #345820;
+}
+
+
+button:active {
+
+    transform: translate(3px, 3px);
+
+    box-shadow:
+        1px 1px 0 #111;
+}
+
+
+/* ========================================
+   GAME
+======================================== */
+
+.game-wrapper {
+    width: min(950px, 100%);
+}
+
+
+/* ========================================
+   TOPO
+======================================== */
+
+.topo {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    padding: 12px 15px;
+
+    background: #171717;
+
+    border-top: 4px solid #444;
+    border-left: 4px solid #444;
+
+    border-right: 4px solid #050505;
+    border-bottom: 4px solid #050505;
+}
+
+
+.label {
+
+    color: #68d34c;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        2px 2px #173b0e;
+}
+
+
+#tituloNivel {
+
+    margin-top: 5px;
+
+    font-size: 25px;
+}
+
+
+/* ========================================
+   CONTADOR
+======================================== */
+
+#contadorNivel {
+
+    padding: 12px 18px;
+
+    color: #6ee34c;
+
+    background: #282828;
+
+    border-top: 3px solid #555;
+    border-left: 3px solid #555;
+
+    border-right: 3px solid #080808;
+    border-bottom: 3px solid #080808;
+
+    font-weight: bold;
+
+    text-shadow:
+        2px 2px #12350c;
+}
+
+
+/* ========================================
+   MENSAGEM
+======================================== */
+
+#mensagem {
+
+    min-height: 48px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin-bottom: 14px;
+
+    padding: 10px 15px;
+
+    background: #262626;
+
+    color: #eee;
+
+    border-top: 4px solid #4d4d4d;
+    border-left: 4px solid #4d4d4d;
+
+    border-right: 4px solid #090909;
+    border-bottom: 4px solid #090909;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    text-shadow:
+        2px 2px #111;
+}
+
+
+/* ========================================
+   LABIRINTO
+======================================== */
+
+#maze {
+
+    position: relative;
+
+    width: 900px;
+    height: 500px;
+
+    max-width: 100%;
+
+    margin: auto;
+
+    overflow: hidden;
+
+    cursor: crosshair;
+
+
+    /*
+       PISO DE PEDRA QUADRICULADO
+    */
+
+    background-color: #6c6c6c;
+
+    background-image:
+
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.18) 2px,
+            transparent 2px
+        ),
+
+        linear-gradient(
+            rgba(0,0,0,.18) 2px,
+            transparent 2px
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.07),
+            rgba(0,0,0,.15)
+        );
+
+    background-size:
+        32px 32px,
+        32px 32px,
+        100% 100%;
+
+
+    border-top: 8px solid #292929;
+    border-left: 8px solid #292929;
+
+    border-right: 8px solid #050505;
+    border-bottom: 8px solid #050505;
+
+
+    box-shadow:
+
+        0 0 0 5px #111,
+
+        0 0 35px black;
+}
+
+
+/* ========================================
+   PAREDES
+======================================== */
+
+/* ========================================
+   PAREDES DA CAVERNA
+======================================== */
+
+.wall {
+    position: absolute;
+
+    background-color: #545454;
+
+    /*
+       Pedra pixelada.
+       Os quadrados quebram o cinza uniforme
+       e simulam diferentes tons de stone.
+    */
+
+    background-image:
+
+        linear-gradient(
+            90deg,
+            transparent 0 25%,
+            rgba(255,255,255,.07) 25% 50%,
+            transparent 50% 75%,
+            rgba(0,0,0,.12) 75%
+        ),
+
+        linear-gradient(
+            0deg,
+            transparent 0 25%,
+            rgba(0,0,0,.08) 25% 50%,
+            transparent 50% 75%,
+            rgba(255,255,255,.04) 75%
+        );
+
+    background-size:
+        32px 32px,
+        32px 32px;
+
+    border-top: 3px solid #747474;
+    border-left: 3px solid #747474;
+
+    border-right: 3px solid #292929;
+    border-bottom: 3px solid #292929;
+
+    box-shadow:
+        inset 4px 4px 0 rgba(255,255,255,.04),
+        inset -4px -4px 0 rgba(0,0,0,.25);
+}
+
+
+/*
+   Pequenas variações para impedir que todas
+   as paredes pareçam exatamente iguais.
+*/
+
+.wall:nth-of-type(3n) {
+    background-color: #484848;
+}
+
+.wall:nth-of-type(5n) {
+    background-color: #606060;
+}
+
+
+/* ========================================
+   MINÉRIOS
+======================================== */
+
+.ore {
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    /*
+       Cria o visual quadriculado
+    */
+
+    image-rendering: pixelated;
+
+    box-shadow:
+
+        18px 5px 0 var(--ore-dark),
+
+        5px 18px 0 var(--ore-color),
+
+        -7px 30px 0 var(--ore-dark),
+
+        25px 35px 0 var(--ore-color),
+
+        10px 48px 0 var(--ore-light),
+
+        35px 55px 0 var(--ore-dark);
+}
+
+
+/* CARVÃO */
+
+.ore-coal {
+
+    --ore-color: #252525;
+    --ore-dark: #141414;
+    --ore-light: #353535;
+
+    background:
+        #202020;
+}
+
+
+/* FERRO */
+
+.ore-iron {
+
+    --ore-color: #d1b494;
+    --ore-dark: #967a60;
+    --ore-light: #ead2b9;
+
+    background:
+        #c5a98b;
+}
+
+
+/* OURO */
+
+.ore-gold {
+
+    --ore-color: #e3b928;
+    --ore-dark: #a57b08;
+    --ore-light: #ffe55c;
+
+    background:
+        #eac532;
+}
+
+
+/* REDSTONE */
+
+.ore-redstone {
+
+    --ore-color: #d51f17;
+    --ore-dark: #7d0a08;
+    --ore-light: #ff493c;
+
+    background:
+        #c91812;
+
+    filter:
+        drop-shadow(0 0 4px #d91c13);
+}
+
+
+/* LÁPIS-LAZÚLI */
+
+.ore-lapis {
+
+    --ore-color: #2458c4;
+    --ore-dark: #173278;
+    --ore-light: #3978ef;
+
+    background:
+        #2455bb;
+}
+
+
+/* ESMERALDA */
+
+.ore-emerald {
+
+    --ore-color: #20bc62;
+    --ore-dark: #087e38;
+    --ore-light: #57ef91;
+
+    background:
+        #19aa55;
+
+    filter:
+        drop-shadow(0 0 3px #25c968);
+}
+
+
+/* DIAMANTE */
+
+.ore-diamond {
+
+    --ore-color: #48d5d3;
+    --ore-dark: #168d96;
+    --ore-light: #a1ffff;
+
+    background:
+        #4edddd;
+
+    filter:
+        drop-shadow(0 0 5px #55e5e5);
+}
+
+/* ========================================
+   START
+   BLOCO DE ESMERALDA
+======================================== */
+
+.start {
+
+    position: absolute;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 10;
+
+    cursor: pointer;
+
+
+    background-color: #38a34a;
+
+    background-image:
+
+        linear-gradient(
+            45deg,
+            rgba(255,255,255,.14) 25%,
+            transparent 25%
+        ),
+
+        linear-gradient(
+            -45deg,
+            rgba(0,0,0,.15) 25%,
+            transparent 25%
+        );
+
+
+    background-size:
+        16px 16px;
+
+
+    border-top: 4px solid #79e58b;
+    border-left: 4px solid #79e58b;
+
+    border-right: 4px solid #105c25;
+    border-bottom: 4px solid #105c25;
+
+
+    color: white;
+
+    font-weight: bold;
+
+    text-shadow:
+        2px 2px #0e4b20;
+
+
+    box-shadow:
+
+        0 0 15px rgba(55,255,91,.65),
+
+        inset 0 0 12px rgba(255,255,255,.15);
+}
+
+
+/* ========================================
+   SAÍDA
+   BLOCO DE OURO
+======================================== */
+
+.finish {
+
+    position: absolute;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 10;
+
+
+    background-color: #e0b326;
+
+    background-image:
+
+        linear-gradient(
+            45deg,
+            rgba(255,255,255,.20) 25%,
+            transparent 25%
+        ),
+
+        linear-gradient(
+            -45deg,
+            rgba(120,70,0,.18) 25%,
+            transparent 25%
+        );
+
+
+    background-size:
+        16px 16px;
+
+
+    border-top: 4px solid #fff181;
+    border-left: 4px solid #fff181;
+
+    border-right: 4px solid #876309;
+    border-bottom: 4px solid #876309;
+
+
+    color: #2b2100;
+
+    font-weight: bold;
+
+
+    box-shadow:
+
+        0 0 18px rgba(255,204,0,.75),
+
+        inset 0 0 10px rgba(255,255,255,.2);
+}
+
+
+/* ========================================
+   DICA
+======================================== */
+
+.dica {
+
+    margin-top: 17px;
+
+    text-align: center;
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    text-shadow:
+        2px 2px black;
+}
+
+
+/* ========================================
+   ERRO
+======================================== */
+
+.erro {
+
+    animation:
+        erroMinecraft .22s;
+}
+
+
+@keyframes erroMinecraft {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* ========================================
+   TELA FINAL
+======================================== */
+
+.final {
+    width: min(720px, 95%);
+}
+
+
+.imagem-final {
+
+    width: 100%;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    margin: 25px 0;
+
+
+    border-top: 6px solid #929292;
+    border-left: 6px solid #929292;
+
+    border-bottom: 6px solid #242424;
+    border-right: 6px solid #242424;
+
+
+    box-shadow:
+        5px 5px 0 #111;
+}
+
+
+.imagem-final img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    image-rendering: pixelated;
+}
+
+
+.final h2 {
+
+    color: #72db51;
+
+    font-size: 30px;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        3px 3px #173c0e;
+}
+
+
+.mensagemFinal {
+
+    margin:
+        15px 0
+        30px;
+}
+
+
+/* ========================================
+   RESPONSIVO
+======================================== */
+
+@media (max-width: 700px) {
+
+    .tela {
+        padding: 15px;
+    }
+
+
+    .painel {
+
+        padding:
+            25px 18px;
+    }
+
+
+    .topo {
+
+        align-items:
+            flex-start;
+    }
+
+
+    #contadorNivel {
+
+        font-size: 11px;
+
+        padding:
+            10px;
+    }
+
+
+    #tituloNivel {
+
+        font-size:
+            19px;
+    }
+}
